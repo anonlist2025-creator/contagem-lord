@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚨 NOVIDADE ABSURDA - ETIPS</title>
+    <style>
+        body {
+            font-family: 'Arial Black', sans-serif;
+            background-color: #000000;
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            background-color: rgba(0, 0, 0, 0.9);
+            border: 3px solid;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            animation: borderGlow 8s infinite alternate;
+        }
+
+        @keyframes borderGlow {
+            0% { border-color: #FFD700; box-shadow: 0 0 30px rgba(255, 215, 0, 0.6); } /* Dourado */
+            20% { border-color: #9370DB; box-shadow: 0 0 30px rgba(147, 112, 219, 0.6); } /* Roxo */
+            40% { border-color: #FF69B4; box-shadow: 0 0 30px rgba(255, 105, 180, 0.6); } /* Rosa */
+            60% { border-color: #00FF00; box-shadow: 0 0 30px rgba(0, 255, 0, 0.6); } /* Verde */
+            80% { border-color: #FF4500; box-shadow: 0 0 30px rgba(255, 69, 0, 0.6); } /* Vermelho */
+            100% { border-color: #1E90FF; box-shadow: 0 0 30px rgba(30, 144, 255, 0.6); } /* Azul */
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px;
+            animation: textGlow 8s infinite alternate;
+        }
+
+        @keyframes textGlow {
+            0% { color: #FFD700; text-shadow: 0 0 10px #FFD700; } /* Dourado */
+            20% { color: #9370DB; text-shadow: 0 0 10px #9370DB; } /* Roxo */
+            40% { color: #FF69B4; text-shadow: 0 0 10px #FF69B4; } /* Rosa */
+            60% { color: #00FF00; text-shadow: 0 0 10px #00FF00; } /* Verde */
+            80% { color: #FF4500; text-shadow: 0 0 10px #FF4500; } /* Vermelho */
+            100% { color: #1E90FF; text-shadow: 0 0 10px #1E90FF; } /* Azul */
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .countdown-box {
+            background-color: #111;
+            border: 1px solid;
+            border-radius: 5px;
+            padding: 15px;
+            min-width: 80px;
+            animation: borderGlow 8s infinite alternate;
+        }
+
+        .countdown-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            animation: textGlow 8s infinite alternate;
+        }
+
+        .countdown-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            animation: textGlow 8s infinite alternate;
+        }
+
+        .message {
+            margin: 25px 0;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #FFF;
+        }
+
+        .highlight {
+            font-weight: bold;
+            animation: textGlow 8s infinite alternate;
+        }
+
+        .btn {
+            background: linear-gradient(90deg, #FFD700, #9370DB, #FF69B4, #00FF00, #FF4500, #1E90FF);
+            background-size: 400% 400%;
+            color: #000;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            display: none;
+            text-decoration: none;
+            animation: gradientBG 8s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .instagram {
+            margin-top: 30px;
+            font-size: 1rem;
+            color: #FFF;
+        }
+
+        .instagram a {
+            text-decoration: none;
+            font-weight: bold;
+            animation: textGlow 8s infinite alternate;
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .small-note {
+            font-size: 0.8rem;
+            margin-top: 10px;
+            color: #AAA;
+        }
+
+        @media (max-width: 500px) {
+            h1 { font-size: 1.8rem; }
+            .countdown-box { min-width: 60px; padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container pulse">
+        <h1>🚨 MEGA NOVIDADE ETIPS 🚨</h1>
+        
+        <div class="message">
+            <p>Uma <span class="highlight">revolução</span> está chegando para os estudantes do <span class="highlight">ETIPS</span>!</p>
+            <p>Algo tão <span class="highlight">grandioso</span> que vai deixar todo mundo sem palavras...</p>
+            <p>Quem ficar de fora vai <span class="highlight">SE ARREPENDER</span> para sempre!</p>
+        </div>
+        
+        <div class="countdown">
+            <div class="countdown-box">
+                <div class="countdown-value" id="days">00</div>
+                <div class="countdown-label">Dias</div>
+            </div>
+            <div class="countdown-box">
+                <div class="countdown-value" id="hours">00</div>
+                <div class="countdown-label">Horas</div>
+            </div>
+            <div class="countdown-box">
+                <div class="countdown-value" id="minutes">00</div>
+                <div class="countdown-label">Minutos</div>
+            </div>
+            <div class="countdown-box">
+                <div class="countdown-value" id="seconds">00</div>
+                <div class="countdown-label">Segundos</div>
+            </div>
+        </div>
+        
+        <div class="message">
+            <p>Não perca <span class="highlight">PRÊMIOS</span> exclusivos e a <span class="highlight">MAIOR RESENHA</span> do ano!</p>
+            <p class="small-note">No final da contagem, o botão para o site será liberado!</p>
+        </div>
+
+        <a href="https://anonlist2025-creator.github.io/11HPHlordproject/" id="accessBtn" class="btn">ACESSAR SITE ETIPS</a>
+        
+        <div class="instagram">
+            Siga <a href="https://instagram.com/Lord_Anonim0" target="_blank">@Lord_Anonim0</a> e não perca NADA!
+        </div>
+    </div>
+
+    <script>
+        // Configura a data alvo (próxima segunda-feira às 10:30)
+        function getNextMonday10AM() {
+            const now = new Date();
+            const nextMonday = new Date();
+            
+            nextMonday.setDate(now.getDate() + (1 + 7 - now.getDay()) % 7);
+            nextMonday.setHours(10, 30, 0, 0);
+            
+            if (nextMonday < now) {
+                nextMonday.setDate(nextMonday.getDate() + 7);
+            }
+            
+            return nextMonday;
+        }
+
+        const targetDate = getNextMonday10AM();
+        const accessBtn = document.getElementById('accessBtn');
+
+        function updateCountdown() {
+            const now = new Date();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                accessBtn.style.display = 'inline-block'; // Mostra o botão quando acabar
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>
