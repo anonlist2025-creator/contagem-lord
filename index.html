@@ -235,29 +235,29 @@
         </div>
         
         <div class="led-panel">
-            <p class="led-text">⏳ VAI ROLAR SEGUNDA ÀS 10:37 - NÃO FICA DE FORA! ⏳</p>
+            <p class="led-text">🚀 OS LINKS FORAM LIBERADOS! VEM COM A GENTE! 🚀</p>
         </div>
         
         <div class="countdown-container">
             <div class="countdown-box">
                 <div class="countdown-title">INSCRIÇÃO & GRUPO</div>
-                <div class="countdown" id="countdown1">--:--:--</div>
+                <div class="countdown" id="countdown1">ABRIU!</div>
                 <p>Se liga no bonde</p>
             </div>
             
             <div class="countdown-box">
                 <div class="countdown-title">DETALHES DA AVENTURA</div>
-                <div class="countdown" id="countdown2">--:--:--</div>
+                <div class="countdown" id="countdown2">ABRIU!</div>
                 <p>Tudo que cê precisa saber</p>
             </div>
         </div>
         
         <div class="button-container">
-            <a href="#" class="action-btn btn-primary" id="btn-group" disabled>
+            <a href="https://anonlist2025-creator.github.io/11HPHlordproject" class="action-btn btn-primary" id="btn-group">
                 QUERO ENTRAR NESSA!
             </a>
             
-            <a href="#" class="action-btn btn-secondary" id="btn-info" disabled>
+            <a href="https://anonlist2025-creator.github.io/mais-mais-/" class="action-btn btn-secondary" id="btn-info">
                 ME FALA TUDO!
             </a>
         </div>
@@ -274,60 +274,27 @@
     </div>
 
     <script>
-        // Data de liberação: próxima segunda às 10:37
-        function getNextMonday() {
-            const date = new Date();
-            date.setHours(10, 37, 0, 0);
-            
-            const today = new Date();
-            const daysUntilMonday = (1 - today.getDay() + 7) % 7;
-            date.setDate(today.getDate() + daysUntilMonday);
-            
-            if (daysUntilMonday === 0 && today.getHours() > 10 || 
-               (today.getHours() === 10 && today.getMinutes() >= 37)) {
-                date.setDate(date.getDate() + 7);
-            }
-            
-            return date;
-        }
-
-        const releaseDate = getNextMonday();
-        
-        // Elementos do DOM
+        // Links liberados e contagem regressiva terminada.
         const countdown1 = document.getElementById('countdown1');
         const countdown2 = document.getElementById('countdown2');
         const btnGroup = document.getElementById('btn-group');
         const btnInfo = document.getElementById('btn-info');
         
-        // Links
         const groupLink = 'https://anonlist2025-creator.github.io/11HPHlordproject';
         const infoLink = 'https://anonlist2025-creator.github.io/mais-mais-/';
+
+        // Simula o estado após a contagem
+        countdown1.textContent = 'ABRIU!';
+        countdown2.textContent = 'ABRIU!';
         
-        // Atualiza contador
-        function updateCountdown() {
-            const now = new Date();
-            const diff = releaseDate - now;
-            
-            if (diff <= 0) {
-                countdown1.textContent = 'ABRIU!';
-                countdown2.textContent = 'ABRIU!';
-                btnGroup.href = groupLink;
-                btnGroup.removeAttribute('disabled');
-                btnInfo.href = infoLink;
-                btnInfo.removeAttribute('disabled');
-                return;
-            }
-            
-            const hours = Math.floor(diff / (1000 * 60 * 60));
-            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-            
-            countdown1.textContent = `${hours}h ${minutes}m ${seconds}s`;
-            countdown2.textContent = `${hours}h ${minutes}m ${seconds}s`;
-        }
+        btnGroup.href = groupLink;
+        btnGroup.removeAttribute('disabled');
         
-        setInterval(updateCountdown, 1000);
-        updateCountdown();
+        btnInfo.href = infoLink;
+        btnInfo.removeAttribute('disabled');
+        
+        // Altera o texto do painel para indicar que os links foram liberados
+        document.querySelector('.led-panel p').textContent = '🚀 OS LINKS FORAM LIBERADOS! VEM COM A GENTE! 🚀';
     </script>
 </body>
 </html>
